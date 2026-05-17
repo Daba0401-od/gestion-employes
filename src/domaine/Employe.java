@@ -1,16 +1,20 @@
 package domaine;
 
-public  abstract class  Employe {
+
+
+// classe de base
+public abstract class Employe
+{
     private String code;
     private String nom;
     private String prenom;
-    private double salbase;
+    private double salBase;
 
-    public Employe(String code, String nom, String prenom, double salbase) {
+    public Employe(String code, String nom, String prenom, double sal) {
         this.code = code;
         this.nom = nom;
         this.prenom = prenom;
-        this.salbase = salbase;
+        salBase = sal;
     }
 
     public String getCode() {
@@ -37,14 +41,19 @@ public  abstract class  Employe {
         this.prenom = prenom;
     }
 
-    public double getSalbase() {
-        return salbase;
+
+    public void setSalBase (double sal)
+    {
+        salBase = sal;
     }
 
-    public void setSalbase(double salbase) {
-        this.salbase = salbase;
+    public double getSalBase ()
+    {
+        return salBase;
     }
+
+
     public abstract void afficher();
-    public abstract double salaire();
 
+    public abstract double salaire();
 }

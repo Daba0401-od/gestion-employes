@@ -1,154 +1,204 @@
 package presentation;
 
 import dao.Database;
-import domaine.Commercial;
-import domaine.Technicien;
+import domaine.*;
 import metier.Calcul;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Vue {
 
-    //Cette classe sert à communiquer avec l’utilisateur
-    //methode main utilise uniquement dans la vue
-
     public static void main(String[] args) {
 
-        //scanner permet de lire les donnees saisis au clavier
+        Database bd = new Database();
+        Calcul cl = new Calcul(bd);
         Scanner sc = new Scanner(System.in);
 
-        //bd est un objet de type Database,il contient la liste des employés.
-        Database bd = new Database();
-
-        //cal sert à faire les statistiques.On lui envoie bd pour qu’il puisse accéder aux employés.
-        Calcul cal = new Calcul(bd);
-
-        int choix;
+        int choix = 0;
 
         do {
 
-            //affichons le menu
-            System.out.println("1-Ajouter Commercial");
-            System.out.println("2-Ajouter Technicien");
-            System.out.println("3-Lister Employes");
-            System.out.println("4-Lister Commerciaux");
-            System.out.println("5-Lister Techniciens");
-            System.out.println("6-Statistiques");
-            System.out.println("7-Quitter");
+            try {
 
-            choix = sc.nextInt();
+                System.out.println("\n====== MENU ======");
+                System.out.println("1. Ajouter un Commercial");
+                System.out.println("2. Ajouter un Technicien");
+                System.out.println("3. Lister les employés");
+                System.out.println("4. Lister les commerciaux");
+                System.out.println("5. Lister les techniciens");
+                System.out.println("6. Lister tous les salaires");
+                System.out.println("7. Lister les salaires des commerciaux");
+                System.out.println("8. Lister les salaires des techniciens");
+                System.out.println("9. Statistiques");
+                System.out.println("10. Sortie");
+                System.out.print("Votre choix : ");
 
-            switch (choix) {
+                choix = sc.nextInt();
+                sc.nextLine();
 
-                case 1:
+                switch (choix) {
 
-                    //1.Ajouter Commercial symbolise par c
-                    System.out.println("Code");
-                    String codec = sc.next();
+                    case 1:
 
-                    System.out.println("Nom");
-                    String nomc = sc.next();
+                        try {
 
-                    System.out.println("Prenom");
-                    String prenomc = sc.next();
+                            System.out.print("Code : ");
+                            String code = sc.nextLine();
 
-                    System.out.println("Salaire base");
-                    double salc = sc.nextDouble();
+                            System.out.print("Nom : ");
+                            String nom = sc.nextLine();
 
-                    System.out.println("Chiffre affaire");
-                    double ca = sc.nextDouble();
+                            System.out.print("Prénom : ");
+                            String prenom = sc.nextLine();
 
-                    System.out.println("Taux");
-                    double taux = sc.nextDouble();
+                            System.out.print("Salaire de base : ");
+                            double salBase = sc.nextDouble();
 
-                    Commercial c = new Commercial(codec, nomc, prenomc, salc, ca, taux);
+                            if (salBase < 0)
+                                throw new IllegalArgumentException("Salaire invalide");
 
-                    //On ajoute le commercial dans la base de données.
-                    bd.AjouterCommercial(c);
+                            System.out.print("Chiffre d'affaires : ");
+                            double chiffreAffaires = sc.nextDouble();
 
-                    break;
+                            if (chiffreAffaires < 0)
+                                throw new IllegalArgumentException("Chiffre d'affaires invalide");
 
-                case 2:
+                            System.out.print("Taux : ");
+                            double taux = sc.nextDouble();
 
-                    //2-Ajouter Technicien
-                    System.out.println("Code");
-                    String codet = sc.next();
+                            if (taux < 0)
+                                throw new IllegalArgumentException("Taux invalide");
 
-                    System.out.println("Nom");
-                    String nomt = sc.next();
+                            sc.nextLine();
 
-                    System.out.println("Prenom");
-                    String prenomt = sc.next();
+                            Commercial c = new Commercial(
+                                    code,
+                                    nom,
+                                    prenom,
+                                    salBase,
+                                    chiffreAffaires,
+                                    taux
+                            );
 
-                    System.out.println("Salaire base");
-                    double salt = sc.nextDouble();
+                            bd.ajouterCommercial(c);
 
-                    System.out.println("Nombre unites");
-                    int nb = sc.nextInt();
+                            System.out.println("Commercial ajouté avec succès.");
 
-                    System.out.println("Taux unite");
-                    int tu = sc.nextInt();
+                        } catch (InputMismatchException e) {
 
-                    Technicien t = new Technicien(codet, nomt, prenomt, salt, nb, tu);
+                            System.out.println("Erreur : veuillez entrer une valeur numérique valide.");
+                            sc.nextLine();
 
-                    //On ajoute le Technicien dans la base de données.
-                    bd.AjouterTechnicien(t);
+                        } catch (IllegalArgumentException e) {
 
-                    break;
+                            System.out.println("Erreur : " + e.getMessage());
 
-                case 3:
+                        }
 
-                    //3-Lister Employes
+                        break;
 
-                    //affiche les informations des employes
-                    bd.afficherEmploye();
+                    case 2:
 
-                    //Affiche salaire net des employes
-                    bd.afficherNetEmploye();
+                        try {
 
-                    break;
+                            System.out.print("Code : ");
+                            String code = sc.nextLine();
 
-                case 4:
+                            System.out.print("Nom : ");
+                            String nom = sc.nextLine();
 
-                    //4-Lister Commerciaux
+                            System.out.print("Prénom : ");
+                            String prenom = sc.nextLine();
 
-                    //Affiche les commerciaux et leurs salaires.
-                    bd.afficherNetCommercial();
+                            System.out.print("Salaire de base : ");
+                            double salBase = sc.nextDouble();
 
-                    break;
+                            System.out.print("Nombre d'unités : ");
+                            int nombreUnites = sc.nextInt();
 
-                case 5:
+                            System.out.print("Taux unité : ");
+                            int tauxUnite = sc.nextInt();
 
-                    //5-Lister Techniciens en utilsant l objet bd de la classe Database
+                            sc.nextLine();
 
-                    //Affiche les Techniciens et leurs salaires.
-                    bd.afficherNetTechnicien();
+                            if (salBase < 0 || nombreUnites < 0 || tauxUnite < 0) {
+                                throw new IllegalArgumentException("Valeurs négatives interdites");
+                            }
 
-                    break;
+                            Technicien t = new Technicien(
+                                    code,
+                                    nom,
+                                    prenom,
+                                    salBase,
+                                    nombreUnites,
+                                    tauxUnite
+                            );
 
-                case 6:
+                            bd.ajouterTechnicien(t);
 
-                    //6-Statistiques
+                            System.out.println("Technicien ajouté avec succès.");
 
-                    //Appelle la méthode statistiques de la classe Calcul.
-                    cal.statistiques();
+                        } catch (InputMismatchException e) {
 
-                    break;
+                            System.out.println("Erreur : saisie numérique invalide.");
+                            sc.nextLine();
 
-                case 7:
+                        } catch (IllegalArgumentException e) {
 
-                    //7-Quitter
-                    System.out.println("Fin programme");
+                            System.out.println("Erreur : " + e.getMessage());
 
-                    break;
+                        }
 
-                default:
+                        break;
 
-                    System.out.println("Choix invalide !");
+                    case 3:
+                        bd.afficherEmployes();
+                        break;
+
+                    case 4:
+                        bd.afficherCommerciaux();
+                        break;
+
+                    case 5:
+                        bd.afficherTechniciens();
+                        break;
+
+                    case 6:
+                        bd.afficherNets();
+                        break;
+
+                    case 7:
+                        bd.afficherNetsCommerciaux();
+                        break;
+
+                    case 8:
+                        bd.afficherNetsTechniciens();
+                        break;
+
+                    case 9:
+                        cl.statistiques();
+                        break;
+
+                    case 10:
+                        System.out.println("Fermeture...");
+                        break;
+
+                    default:
+                        System.out.println("Choix invalide.");
+
+                }
+
+            } catch (InputMismatchException e) {
+
+                System.out.println("Veuillez entrer un nombre valide pour le menu.");
+                sc.nextLine();
+
             }
 
-            //tant que le choix est different de 7 le menu recommence
-        } while (choix != 7);
+        } while (choix != 10);
 
+        System.out.println("Fin d'exécution");
+        sc.close();
     }
 }

@@ -3,94 +3,127 @@ package dao;
 import domaine.Commercial;
 import domaine.Employe;
 import domaine.Technicien;
-
 import java.util.ArrayList;
 
-public class Database {
-// creation d'une liste
-    private ArrayList<Employe> liste = new ArrayList<>();
+public class Database
+{
+    // liste  polymorphe
+    private ArrayList<Employe> liste = new ArrayList<Employe>();
 
-    public void AjouterCommercial(Commercial commercial) {
-        liste.add(commercial);// permet d'ajouter employe a la liste
+    public void ajouterCommercial(Commercial com)
+    {
+        liste.add(com);
     }
 
-    public void AjouterTechnicien(Technicien technicien) {
-        liste.add(technicien);// permet d'ajouter technicien a la liste
+    public void ajouterTechnicien(Technicien tech)
+    {
+        liste.add(tech);
     }
 
-    public void afficherEmploye() {
-//parcourir la liste
-        for (Employe x : liste) {
+    public void afficherEmployes()
+    {
+        System.out.println("-------------- Début  --------------");
+        for (Employe e : liste)
 
-            System.out.println("---------------------");
-            x.afficher();
+        {
+            System.out.println("----------------------------");
+            e.afficher();
+            System.out.println("----------------------------");
         }
-
-        System.out.println("---------------------");
+        System.out.println("--------------- Fin  -------------");
     }
 
-    public void afficherTechnicien() {
+    public void afficherTechniciens()
+    {
+        System.out.println("-------------- Début  --------------");
+        for (Employe e : liste)
+        {
 
-        for (Employe x : liste) {
-// instanceof  permet de filtrer car on a plusieur methode afficher
-            if (x instanceof Technicien) {
+            if (e instanceof Technicien)
+            {
+                System.out.println("----------------------------");
 
-                System.out.println("---------------------");
-
-                Technicien t = (Technicien) x;
-
+                Technicien t = (Technicien) e;
                 t.afficher();
+
+                System.out.println("----------------------------");
+            }
+        }
+        System.out.println("--------------- Fin  -------------");
+    }
+
+    public void afficherCommerciaux()
+    {
+        System.out.println("-------------- Début  --------------");
+        for (Employe e : liste)
+        {
+
+            if (e instanceof Commercial)
+            {
+                System.out.println("-----------------------");
+                Commercial c = (Commercial) e;
+                e.afficher();
+                System.out.println("----------------------------");
+            }
+        }
+        System.out.println("--------------- Fin  -------------");
+    }
+
+    public void afficherNets()
+    {
+        System.out.println("-------------- Début  --------------");
+        for (Employe e : liste)
+        {
+            System.out.println("---------------------------------");
+            e.salaire();
+            System.out.println("----------------------------");
+        }
+        System.out.println("--------------- Fin  -------------");
+    }
+
+    public void afficherNetsCommerciaux()
+    {
+        System.out.println("-------------- Début  --------------");
+
+        for (Employe e : liste)
+        {
+            if (e instanceof Commercial)
+            {
+                System.out.println("---------------------------------");
+                Commercial c =(Commercial)e;
+                e.salaire();
+                System.out.println("----------------------------");
+
+            }
+
+        }
+        System.out.println("--------------- Fin  -------------");
+    }
+
+    public void afficherNetsTechniciens()
+    {
+        System.out.println("-------------- Début  --------------");
+
+        for (Employe e : liste)
+        {
+            if (e instanceof Technicien)
+            {
+                System.out.println("---------------------------------");
+                Technicien t = ( Technicien ) e;
                 t.salaire();
+                System.out.println("----------------------------");
+
             }
+            System.out.println("--------------- Fin  -------------");
         }
 
-        System.out.println("---------------------");
+
+
     }
 
-    public void afficherNetEmploye() {
-
-        for (Employe x : liste) {
-
-            System.out.println("---------------------");
-            x.salaire();
-        }
-
-        System.out.println("---------------------");
-    }
-
-    public void afficherNetCommercial() {
-
-        for (Employe x : liste) {
-
-            if (x instanceof Commercial) {
-
-                System.out.println("---------------------");
-
-                Commercial c = (Commercial) x;
-                c.salaire();
-            }
-        }
-
-        System.out.println("---------------------");
-    }
-
-    public void afficherNetTechnicien() {
-
-        for (Employe x : liste) {
-
-            if (x instanceof Technicien) {
-
-                System.out.println("---------------------");
-
-                Technicien t = (Technicien) x;
-                t.salaire();
-            }
-        }
-
-        System.out.println("---------------------");
-    }
-
-    public ArrayList<Employe> obtenirListe() {
+    public ArrayList<Employe> obtenirListe()
+    {
         return liste;
     }
+
 }
